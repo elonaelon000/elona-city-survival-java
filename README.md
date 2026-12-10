@@ -68,6 +68,15 @@ elona-city-survival-java/
 - Java 17 or newer
 - Java Swing, included with the standard JDK
 
+Check that both the runtime and compiler are available:
+
+```bash
+java -version
+javac -version
+```
+
+Install a JDK (not just a Java runtime) if `javac` is missing. Run the game from the extracted project directory so it can find `map.txt` and `assets/` using relative paths. Keep these files and directories together.
+
 ## Compile From Source Manually
 
 From the project directory:
@@ -77,6 +86,12 @@ mkdir -p out
 javac -d out src/citysurvival/*.java
 java -cp out citysurvival.Main
 ```
+
+## Save Files
+
+Press F5 while playing to write `savegame.txt` in the game's working directory. F9 loads that file; the start menu also offers Load Game. Running the included launchers keeps the working directory at the project root. Saving again overwrites the same file, so copy it elsewhere if you want to keep a backup.
+
+The current save format records the player position, health, food counter, available and equipped weapons, map identifier, and enemy positions. It is not a complete snapshot of every inventory item or map change. `savegame.txt` is excluded from Git.
 
 ## About the Project
 
